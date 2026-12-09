@@ -1,57 +1,35 @@
 class Solution {
-    Map<Character ,List<Character>> map = new HashMap<>();
-    public boolean canConvert(char start,char end)
-    {
-        if(start == end) return true;
-
-        Queue<Character> q = new LinkedList<>();
-        Set<Character> visited = new HashSet<>();
-        q.add(start);
-        visited.add(start);
-        while(!q.isEmpty())
-        {
-            char curr = q.poll();
-            for(char next : map.getOrDefault(curr,new ArrayList<>()))
-            {
-                if(next == end)
-                {
-                    return true;
-                }
-                if (!visited.contains(next))
-                       {
-                         visited.add(next);
-                             q.add(next);
-                          }
-            }
-        }
-        return false;
-    }
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
-        Set<Character>[] map = new HashSet[128];
-
-        for (int i = 0; i < 128; i++) {
-            map[i] = new HashSet<>();
-        }
-        for(char [] m:mappings)
-             { map[m[0]].add(m[1]);
-        }
         int n = s.length();
         int m = sub.length();
+        if(m>n)
+        {
+            return false;
+        }
+
+        boolean [][] canMap= new boolean[128][128];
+        for(char[] pair : mappings)
+        {
+           canMap[pair[0]][pair[1]]=true;
+        }
         for(int i =0;i<=n-m;i++)
         {
-            boolean valid =true;
-            for(int j =0;j<m;j++)
+            boolean matched=true;
+            for(int j=0;j<m;j++)
             {
-                char a= sub.charAt(j);
+                char a = sub.charAt(j);
                 char b = s.charAt(i+j);
-                if(a!=b && !map[a].contains(b))
+
+                if(a!=b && !canMap[a][b])
                 {
-                    valid=false;
+                    matched = false;
                     break;
                 }
-
             }
-            if(valid)return true;
+            if(matched)
+            {
+                return true;
+            }
         }
         return false;
     }
