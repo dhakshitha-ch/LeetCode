@@ -1,5 +1,5 @@
 class Solution {
-    void bfs(int [][] mat , boolean[][] visited , int [][] ans, Queue<int[]> q)
+    void bfs(int [][] mat , int [][] ans, Queue<int[]> q)
     {
           int n = mat.length;
         int m = mat[0].length;
@@ -17,10 +17,8 @@ class Solution {
 
                 if (newRow >= 0 && newRow < n &&
                         newCol >= 0 && newCol < m &&
-                        !visited[newRow][newCol])
+                       ans[newRow][newCol] == -1)
                         {
-                            visited[newRow][newCol] = true;
-
                     ans[newRow][newCol] = ans[r][c] + 1;
 
                     q.add(new int[]{newRow, newCol});
@@ -31,7 +29,6 @@ class Solution {
     public int[][] updateMatrix(int[][] mat) {
         int n = mat.length;
         int m = mat[0].length;
-       boolean [][] visited = new boolean[n][m];
         Queue<int[]> q= new LinkedList<>();
         int [][] ans= new int[n][m];
         for(int i=0;i<n;i++)
@@ -41,12 +38,14 @@ class Solution {
                 if(mat[i][j]==0)
                 {
                     q.add( new int[] {i,j});
-                    visited[i][j]=true;
                     ans[i][j]=0;
+                }
+                 else {
+                    ans[i][j] = -1;
                 }
             }
         }
-    bfs(mat,visited,ans,q);
+    bfs(mat,ans,q);
     return ans;
 
     }
