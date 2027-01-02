@@ -1,18 +1,33 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        List<List<String>> ans= new ArrayList<>();
-        HashMap<String,List<String>> map = new HashMap<>();
 
-        for(String i : strs)
-        {
-            char[] arr = i.toCharArray();
-            Arrays.sort(arr);
-            String key = new String(arr);
-          map.putIfAbsent(key, new ArrayList<>());
-           map.get(key).add(i);
+        HashMap<String, List<String>> map = new HashMap<>();
+
+        for (String s : strs) {
+
+            int[] freq = new int[26];
+
+            // Count character frequencies
+            for (int i = 0; i < s.length(); i++) {
+                freq[s.charAt(i) - 'a']++;
+            }
+
+            // Generate unique frequency key
+            StringBuilder key = new StringBuilder();
+
+            for (int i = 0; i < 26; i++) {
+                key.append(freq[i]).append("#");
+            }
+
+            String k = key.toString();
+
+            // Create group if absent
+            map.putIfAbsent(k, new ArrayList<>());
+
+            // Add original string
+            map.get(k).add(s);
         }
-           ans.addAll(map.values());
-        
-        return ans;
+
+        return new ArrayList<>(map.values());
     }
 }
